@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/tela_tv.gdshader" id="1_0y4xt"]
+
+[resource]
+resource_name = "tela_tv"
+render_priority = 0
+shader = ExtResource("1_0y4xt")
+shader_parameter/ligada = null
+shader_parameter/chiado = null

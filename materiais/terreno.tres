@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/terreno.gdshader" id="1_rwmmt"]
+[ext_resource type="Texture2D" path="res://assets/texturas/grama_cor.jpg" id="2_qhkhx"]
+[ext_resource type="Texture2D" path="res://assets/texturas/grama_normal.jpg" id="3_fmis4"]
+[ext_resource type="Texture2D" path="res://assets/texturas/lama_cor.jpg" id="4_yi778"]
+[ext_resource type="Texture2D" path="res://assets/texturas/lama_normal.jpg" id="5_itnba"]
+[ext_resource type="Texture2D" path="res://materiais/ruido.tres" id="6_2mdx7"]
+
+[resource]
+resource_name = "terreno"
+render_priority = 0
+shader = ExtResource("1_rwmmt")
+shader_parameter/lama_cor = ExtResource("4_yi778")
+shader_parameter/lama_normal = ExtResource("5_itnba")
+shader_parameter/grama_cor = ExtResource("2_qhkhx")
+shader_parameter/grama_normal = ExtResource("3_fmis4")
+shader_parameter/ruido = ExtResource("6_2mdx7")
+shader_parameter/asfalto = null

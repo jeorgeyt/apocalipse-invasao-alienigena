@@ -1,0 +1,74 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Apocalipse - Invasão Alienígena"
+config/description="Prólogo jogável"
+config/version="0.1.0"
+run/main_scene="res://cenas/abertura.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://assets/icone.png"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=false
+
+[audio]
+
+buses/default_bus_layout="res://assets/audio/barramentos.tres"
+
+[autoload]
+
+Jogo="*res://scripts/jogo.gd"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[importer_defaults]
+
+scene={
+"import_script/path": "res://ferramentas_godot/importar_modelo.gd",
+"meshes/generate_lods": true,
+"meshes/ensure_tangents": true
+}
+texture={
+"compress/mode": 2,
+"mipmaps/generate": true,
+"detect_3d/compress_to": 0
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=true
+
+[layer_names]
+
+3d_physics/layer_1="mundo"
+3d_physics/layer_2="jogador"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+textures/default_filters/anisotropic_filtering_level=3
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/size.mobile=2048
+anti_aliasing/quality/msaa_3d.mobile=1
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
+
+[shader_globals]
+
+chuva={
+"type": "float",
+"value": 0.0
+}
+vento={
+"type": "float",
+"value": 0.4
+}

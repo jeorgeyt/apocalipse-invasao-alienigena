@@ -1,0 +1,7 @@
+.godot/
+android/
+exportado/
+*.blend1
+fonte/ferramentas/modelos_exportacao/
+__pycache__/
+*.pyc

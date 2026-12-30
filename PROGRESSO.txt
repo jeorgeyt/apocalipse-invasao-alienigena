@@ -1,0 +1,109 @@
+APOCALIPSE - INVASÃO ALIENÍGENA
+PROGRESSO DO PROJETO
+Última atualização: 30/12/2026
+
+Como usar: depois de limpar o chat, escreva "leia o PROGRESSO.txt e continue".
+Este arquivo deve ser atualizado ao fim de cada etapa de trabalho.
+Detalhes técnicos (controles, ferramentas, onde mexer): LEIAME.md
+
+
+1. COMO JOGAR
+-------------
+PC (Windows): exportado\windows\Apocalipse.exe (dois cliques, não instala nada)
+Android:      exportado\apocalipse-prologo.apk
+Na Godot:     abrir project.godot na Godot 4.6 e apertar F5
+
+Os arquivos exportados não mudam sozinhos: depois de alterar o jogo, é preciso
+exportar de novo.
+
+
+2. O QUE FOI PEDIDO
+-------------------
+- Jogo 3D parecido com The Last of Us, em Godot, com modelagem no Blender.
+- Para todas as plataformas, mobile e desktop.
+- Jogo completo com fases e história com plot no final. Agora, só um prólogo
+  em forma de demo, para melhorar aos poucos.
+- Cidade pequena do interior, inverno, terreno molhado, lama e chuva.
+- Primeira pessoa, com mãos e pés visíveis ao olhar para baixo.
+- Um gato como easter egg (o logo da empresa vai ser um gato).
+- Roteiro parte 1: personagem deitado no sofá, olhando o horizonte pela
+  varanda, entardecer, nuvens de chuva no lado oposto. Levanta para fechar as
+  portas e verificar vazamentos, e aí o jogador assume. Andar pela casa,
+  acariciar o gato, ver fotos, quadros, flores, mesa e TV, abrir gavetas, ler
+  notas, recibos e lembretes.
+- OVNI grande em forma de ovo, flutuando (nave do vilão).
+- Inimigos: monstros biológicos parecidos com os de Um Lugar Silencioso, com
+  4 braços, que só andam em pé.
+
+
+3. O QUE JÁ ESTÁ PRONTO
+-----------------------
+[x] Tela do logo (provisório), menu, opções e pausa
+[x] Abertura no sofá, com o entardecer e a tempestade
+[x] Casa: sala, cozinha, corredor, quarto, banheiro, área de serviço, varanda
+    e quintal
+[x] Corpo em primeira pessoa: mãos, pernas e pés
+[x] Gavetas, portas, janelas, 8 textos para ler, fotos e TV
+[x] 5 tarefas: varanda, quarto, porta dos fundos, goteira do teto e pia
+[x] Gato: respira, pisca, ronrona. No 3º carinho a medalha revela o logo
+[x] Chuva, lama, poças, relâmpagos e gotas no vidro
+[x] Final: a luz cai, a nave aparece e o monstro chega à porta
+    (este desfecho foi sugestão do Claude; o usuário ainda não avaliou)
+[x] Controles por teclado e mouse, controle (gamepad) e toque
+[x] 3 níveis de qualidade gráfica
+[x] Exportação para Android e Windows
+
+
+4. O QUE FOI TESTADO
+--------------------
+- Teste automático do prólogo inteiro, do sofá à volta ao menu: 0 falhas.
+- Apocalipse.exe: abriu o menu e o começo do prólogo (35 segundos). O teste
+  do prólogo inteiro foi feito pela Godot, não pelo .exe.
+- Desempenho: cerca de 50 a 60 FPS numa RX 580, em 1600x900.
+
+Ainda NÃO testado:
+- Celular de verdade (desempenho e controles de toque)
+- Sons: foram criados, mas ninguém ouviu para avaliar volume e qualidade
+- Controle (gamepad), pausa e opções
+- Exportação para Linux
+
+
+5. LIMITAÇÕES ATUAIS
+--------------------
+- O monstro só aparece na cena final; ainda não persegue o jogador.
+- As casas vizinhas são cenário simples, sem interior.
+- iPhone e Mac não estão configurados (precisam de um Mac).
+- O nome do pacote Android (com.exemplo.apocalipse) é provisório e deve ser
+  trocado antes de publicar.
+
+
+6. DECISÕES QUE DEPENDEM DO USUÁRIO
+-----------------------------------
+- Nome da empresa e logo final do gato
+- Nome do protagonista e nome do gato
+- O plot da história e as próximas fases
+- O que melhorar primeiro, depois de jogar o prólogo
+
+
+7. CUIDADOS AO MEXER
+--------------------
+- "godot.sh montar" recria as cenas e APAGA edições feitas à mão nelas.
+- "gerar_modelos.sh" SOBRESCREVE os .blend e .gltf de mesmo nome.
+- MSAA junto com SSAO gera blocos pretos na RX 580; por isso o PC usa SMAA.
+- Depois de qualquer mudança: rodar o teste automático e exportar de novo.
+- O projeto tem um repositório Git só neste PC (nada é enviado à internet).
+  Salvar um commit ao fim de cada etapa. "git log --oneline" lista os pontos
+  de retorno. Os executáveis em exportado\ não entram no Git.
+- O Git local não é um backup: se o disco falhar, ele se perde junto.
+
+
+8. HISTÓRICO
+------------
+30/12/2026
+- Criado o prólogo completo: modelos, texturas, sons, roteiro e testes.
+- Exportado o APK de Android.
+- Gerado o executável do Windows, usando os modelos de exportação que já
+  estavam em D:\AndroidDev\downloads.
+- Criado este arquivo de progresso.
+- Criado o repositório Git local, com o prólogo como primeiro ponto de retorno
+  (marca: prologo-v0.1).

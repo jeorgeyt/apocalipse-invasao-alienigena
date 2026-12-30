@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/folhagem.gdshader" id="1_55m3f"]
+[ext_resource type="Texture2D" path="res://assets/texturas/capim_cor.png" id="2_l6x2m"]
+
+[resource]
+resource_name = "capim"
+render_priority = 0
+shader = ExtResource("1_55m3f")
+shader_parameter/cor = ExtResource("2_l6x2m")
+shader_parameter/tom = null
+shader_parameter/balanco = 1.6
+shader_parameter/base = null

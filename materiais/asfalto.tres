@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/terreno.gdshader" id="1_ewese"]
+[ext_resource type="Texture2D" path="res://assets/texturas/grama_cor.jpg" id="2_6574r"]
+[ext_resource type="Texture2D" path="res://assets/texturas/grama_normal.jpg" id="3_bjwpj"]
+[ext_resource type="Texture2D" path="res://assets/texturas/asfalto_cor.jpg" id="4_3ogrg"]
+[ext_resource type="Texture2D" path="res://assets/texturas/asfalto_normal.jpg" id="5_h74kl"]
+[ext_resource type="Texture2D" path="res://materiais/ruido.tres" id="6_s65oq"]
+
+[resource]
+resource_name = "asfalto"
+render_priority = 0
+shader = ExtResource("1_ewese")
+shader_parameter/lama_cor = ExtResource("4_3ogrg")
+shader_parameter/lama_normal = ExtResource("5_h74kl")
+shader_parameter/grama_cor = ExtResource("2_6574r")
+shader_parameter/grama_normal = ExtResource("3_bjwpj")
+shader_parameter/ruido = ExtResource("6_s65oq")
+shader_parameter/asfalto = 1.0

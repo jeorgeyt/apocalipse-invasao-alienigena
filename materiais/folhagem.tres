@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/folhagem.gdshader" id="1_h6fn0"]
+[ext_resource type="Texture2D" path="res://assets/texturas/folhagem_cor.png" id="2_eun6h"]
+
+[resource]
+resource_name = "folhagem"
+render_priority = 0
+shader = ExtResource("1_h6fn0")
+shader_parameter/cor = ExtResource("2_eun6h")
+shader_parameter/tom = null
+shader_parameter/balanco = null
+shader_parameter/base = 0.4
