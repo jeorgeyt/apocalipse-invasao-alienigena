@@ -1,6 +1,6 @@
 APOCALIPSE - INVASÃO ALIENÍGENA
 PROGRESSO DO PROJETO
-Última atualização: 30/12/2026
+Última atualização: 01/01/2027
 
 Como usar: depois de limpar o chat, escreva "leia o PROGRESSO.txt e continue".
 Este arquivo deve ser atualizado ao fim de cada etapa de trabalho.
@@ -52,6 +52,15 @@ exportar de novo.
 [x] Controles por teclado e mouse, controle (gamepad) e toque
 [x] 3 níveis de qualidade gráfica
 [x] Exportação para Android e Windows
+[x] Melhorias gráficas de 01/01/2027 (lista de 10 itens do usuário):
+    já existiam: animação esquelética, cinemática inversa, materiais PBR e
+    geometria procedural. Feitos agora:
+    - subdivisão de malha: sofá, poltrona, cama, louças, vasos, mãos e criatura
+    - escultura: fibras, veias e pregas na criatura; veias e dobras nas mãos
+    - músculos: 18 na criatura, incham ao dobrar e balançam
+    - multidão: 130 criaturas sobem da cidade no final (80 no médio, 35 no leve)
+    - luz de área: TV e janelas (a cor segue o céu e os relâmpagos)
+    - sombras suaves: sol difuso com nuvens, lâmpadas maiores, filtro por nível
 
 
 4. O QUE FOI TESTADO
@@ -59,7 +68,8 @@ exportar de novo.
 - Teste automático do prólogo inteiro, do sofá à volta ao menu: 0 falhas.
 - Apocalipse.exe: abriu o menu e o começo do prólogo (35 segundos). O teste
   do prólogo inteiro foi feito pela Godot, não pelo .exe.
-- Desempenho: cerca de 50 a 60 FPS numa RX 580, em 1600x900.
+- Desempenho: cerca de 43 a 60 FPS numa RX 580, em 1600x900 (sala com TV
+  ligada é o pior caso; antes das melhorias ela fazia 39 a 50).
 
 Ainda NÃO testado:
 - Celular de verdade (desempenho e controles de toque)
@@ -70,7 +80,9 @@ Ainda NÃO testado:
 
 5. LIMITAÇÕES ATUAIS
 --------------------
-- O monstro só aparece na cena final; ainda não persegue o jogador.
+- O monstro e a multidão só aparecem na cena final; ainda não perseguem.
+- A Godot 4.6 não tem luz de área própria (AreaLight3D só na 4.7): ela é
+  simulada por amostras em scripts/luz_area.gd.
 - As casas vizinhas são cenário simples, sem interior.
 - iPhone e Mac não estão configurados (precisam de um Mac).
 - O nome do pacote Android (com.exemplo.apocalipse) é provisório e deve ser
@@ -91,14 +103,22 @@ Ainda NÃO testado:
 - "gerar_modelos.sh" SOBRESCREVE os .blend e .gltf de mesmo nome.
 - MSAA junto com SSAO gera blocos pretos na RX 580; por isso o PC usa SMAA.
 - Depois de qualquer mudança: rodar o teste automático e exportar de novo.
-- O projeto tem um repositório Git só neste PC (nada é enviado à internet).
+- O projeto está no Git deste PC e, desde 01/01/2027, também no GitHub
+  (PÚBLICO): github.com/jeorgeyt/apocalipse-invasao-alienigena
+  Nada vai para lá sozinho: é preciso dar "git push" e lançar a versão.
   Salvar um commit ao fim de cada etapa. "git log --oneline" lista os pontos
   de retorno. Os executáveis em exportado\ não entram no Git.
-- O Git local não é um backup: se o disco falhar, ele se perde junto.
+- O que ainda não foi enviado ao GitHub só existe neste disco.
 
 
 8. HISTÓRICO
 ------------
+01/01/2027
+- Melhorias gráficas da lista do usuário (ver item 3). O final ganhou a cena da
+  multidão e uma fala nova ("Tem gente na rua… não. Aquilo não é gente."),
+  sugestão do Claude; o usuário ainda não avaliou.
+- Windows e Android exportados de novo, como versão 0.2.0.
+
 30/12/2026
 - Criado o prólogo completo: modelos, texturas, sons, roteiro e testes.
 - Exportado o APK de Android.

@@ -8,12 +8,14 @@ var fase := 0.0
 var ameaca := 0.0     ## bracos erguidos
 var olhar_para: Node3D
 var _m: Membros
+var _musculos: Musculos
 var _t := 0.0
 var _tique := Vector3.ZERO
 var _prox := 0.0
 
 func _ready() -> void:
 	_m = Membros.new(find_children("*", "Skeleton3D", true, false)[0])
+	_musculos = Musculos.new(_m)
 	for x in _m.esq.find_children("*", "MeshInstance3D", true, false): x.extra_cull_margin = 2.0
 
 func andar_ate(p: Vector3, vel: float) -> Signal:
@@ -52,3 +54,4 @@ func _process(dt: float) -> void:
 			for k in 4: _m.girar("garra%d_%s%s" % [k, n, l], Vector3(0, 0, -s), 0.35 - ameaca * 0.45 + sin(_t * 3.1 + k * 1.3 + s) * 0.14)
 	for d in [["placaSE", -1.0, 1.0], ["placaSD", 1.0, 1.0], ["placaIE", -1.0, -1.0], ["placaID", 1.0, -1.0]]:
 		_m.girar(d[0], Vector3(d[2], -d[1] * 0.9, 0).normalized(), abertura * 0.95 + sin(_t * 23.0) * 0.015 * abertura)
+	_musculos.esforco = ameaca * (0.85 + 0.15 * sin(_t * 31.0)); _musculos.atualizar(dt)

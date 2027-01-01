@@ -70,7 +70,7 @@
 	],
 	"meshes":[
 		{
-			"name":"Louca",
+			"name":"Mesh",
 			"primitives":[
 				{
 					"attributes":{
@@ -145,81 +145,81 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":396,
+			"count":1396,
 			"max":[
-				0.20999999344348907,
-				0.8100000023841858,
-				0.3499999940395355
+				0.21000002324581146,
+				0.8100001215934753,
+				0.3500000238418579
 			],
 			"min":[
-				-0.20999999344348907,
+				-0.21000002324581146,
 				0,
-				-0.20000000298023224
+				-0.19832855463027954
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":396,
+			"count":1396,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":396,
+			"count":1396,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5126,
-			"count":396,
+			"count":1396,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":4,
 			"componentType":5123,
-			"count":1416,
+			"count":5340,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":116,
+			"count":376,
 			"max":[
-				0.20499999821186066,
-				0.4399999976158142,
-				0.20499999821186066
+				0.20328675210475922,
+				0.4386218190193176,
+				0.20328673720359802
 			],
 			"min":[
-				-0.20499999821186066,
-				0.4099999964237213,
-				-0.20499999821186066
+				-0.20328675210475922,
+				0.4100000262260437,
+				-0.20328675210475922
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":116,
+			"count":376,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":7,
 			"componentType":5126,
-			"count":116,
+			"count":376,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":116,
+			"count":376,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":9,
 			"componentType":5123,
-			"count":336,
+			"count":1188,
 			"type":"SCALAR"
 		},
 		{
@@ -266,92 +266,92 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":4752,
+			"byteLength":16752,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":4752,
-			"byteOffset":4752,
+			"byteLength":16752,
+			"byteOffset":16752,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3168,
-			"byteOffset":9504,
+			"byteLength":11168,
+			"byteOffset":33504,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":6336,
-			"byteOffset":12672,
+			"byteLength":22336,
+			"byteOffset":44672,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2832,
-			"byteOffset":19008,
+			"byteLength":10680,
+			"byteOffset":67008,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":1392,
-			"byteOffset":21840,
+			"byteLength":4512,
+			"byteOffset":77688,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1392,
-			"byteOffset":23232,
+			"byteLength":4512,
+			"byteOffset":82200,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":928,
-			"byteOffset":24624,
+			"byteLength":3008,
+			"byteOffset":86712,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1856,
-			"byteOffset":25552,
+			"byteLength":6016,
+			"byteOffset":89720,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":672,
-			"byteOffset":27408,
+			"byteLength":2376,
+			"byteOffset":95736,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":28080,
+			"byteOffset":98112,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":288,
-			"byteOffset":28368,
+			"byteOffset":98400,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":192,
-			"byteOffset":28656,
+			"byteOffset":98688,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":384,
-			"byteOffset":28848,
+			"byteOffset":98880,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":72,
-			"byteOffset":29232,
+			"byteOffset":99264,
 			"target":34963
 		}
 	],
@@ -363,7 +363,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":29304,
+			"byteLength":99336,
 			"uri":"vaso_sanitario.bin"
 		}
 	]

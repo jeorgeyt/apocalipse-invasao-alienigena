@@ -127,7 +127,8 @@ class Malha:
                 q = (k + 1) % (2 * n); s.face((linhas[j] + k, linhas[j] + q, linhas[j + 1] + q, linhas[j + 1] + k), mat)
         return s
     # --- gera objeto
-    def objeto(s, bisel=0., suave=38, sufixo="", origem=(0, 0, 0)):
+    def objeto(s, bisel=0., suave=38, sufixo="", origem=(0, 0, 0), subdiv=0):
+        """subdiv: niveis de subdivisao (Catmull-Clark); arestas mais fechadas que "suave" continuam vivas"""
         me = bpy.data.meshes.new(s.nome); o0 = Vector(origem)
         me.from_pydata([g2b(v - o0) for v in s.v], [], [f[0] for f in s.f]); mats = []
         uvl = me.uv_layers.new(name="UVMap")
@@ -144,7 +145,11 @@ class Malha:
             for li, c in zip(p.loop_indices, uv): uvl.data[li].uv = c
         me.validate(); me.update()
         ob = bpy.data.objects.new(s.nome + sufixo, me); bpy.context.collection.objects.link(ob)
-        if bisel:
+        if subdiv:
+            bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4); cr = bm.edges.layers.float.new("crease_edge")
+            for e in bm.edges: e[cr] = 1. if len(e.link_faces) == 2 and e.calc_face_angle(0) > math.radians(suave) else 0.
+            bm.to_mesh(me); bm.free(); me.set_sharp_from_angle(angle=math.radians(suave)); d = ob.modifiers.new("Subdivisao", "SUBSURF"); d.levels = d.render_levels = subdiv
+        elif bisel:
             b = ob.modifiers.new("Bisel", "BEVEL"); b.width = bisel; b.segments = 2; b.limit_method = "ANGLE"; b.angle_limit = math.radians(40); b.harden_normals = False
             w = ob.modifiers.new("Normais", "WEIGHTED_NORMAL"); w.keep_sharp = True
         else: me.set_sharp_from_angle(angle=math.radians(suave))

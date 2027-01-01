@@ -49,6 +49,9 @@ func aplicar() -> void:
 	v.msaa_3d = Viewport.MSAA_2X if qualidade == 0 else Viewport.MSAA_DISABLED
 	v.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED if qualidade == 0 else Viewport.SCREEN_SPACE_AA_SMAA
 	v.positional_shadow_atlas_size = [1024, 2048, 4096][qualidade]
+	# sombras suaves: quantas amostras a penumbra usa
+	var f: int = [RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW, RenderingServer.SHADOW_QUALITY_SOFT_LOW][qualidade]   # MEDIUM e HIGH derrubam o FPS pela metade na RX 580
+	RenderingServer.positional_soft_shadow_filter_set_quality(f); RenderingServer.directional_soft_shadow_filter_set_quality(f)
 	qualidade_mudou.emit()
 
 func salvar() -> void:

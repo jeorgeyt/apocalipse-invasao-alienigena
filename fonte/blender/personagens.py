@@ -6,6 +6,19 @@ import numpy as np, openvdb
 R = {}
 def modelo(f): R[f.__name__] = f; return f
 arr = lambda *p: np.array(p, np.float32)
+DETALHE = 1.  # fracao de triangulos; o modelo da multidao usa bem menos
+
+# ---------------------------------------------------------------- escultura: relevo fino aplicado na malha subdividida
+def ondas(P, freq, semente, n=7):
+    """ruido suave (-1..1) feito de ondas em direcoes sorteadas"""
+    r = np.random.default_rng(semente); d = r.normal(size=(n, 3)); d = d / np.linalg.norm(d, axis=1, keepdims=True) * freq * r.uniform(.6, 1.4, (n, 1)); f = r.uniform(0, 6.283, n)
+    return np.sin(P @ d.T + f).sum(1) / math.sqrt(n)
+def veias(P, freq, semente, larg=.13):
+    """linhas ramificadas onde o ruido cruza zero"""
+    Q = P + np.stack([ondas(P, freq * .8, semente + k) for k in range(3)], 1) * (.5 / freq); return np.exp(-(ondas(Q, freq, semente + 9) / larg) ** 2)
+def no_eixo(P, a, b):
+    """posicao ao longo do segmento (0..1) e distancia ate ele"""
+    a, b = arr(*a), arr(*b); v = b - a; t = np.clip((P - a) @ v / (v @ v), 0, 1); return t, np.linalg.norm(P - a - t[:, None] * v, axis=1)
 
 class Sdf:
     def __init__(s, a, b, vox):
@@ -29,15 +42,25 @@ class Sdf:
         for (a, b), (x, y) in zip(zip(pts, pts[1:]), zip(rs, rs[1:])): s.cap(a, b, x, y, k, op)
         return s
     def soma(s, f): s.d += f(*np.meshgrid(*s.ax, indexing="ij")).astype(np.float32); return s
-    def malha(s, nome, mat, tris, escolher=None, eixoV=None, alisar=1):
+    def malha(s, nome, mat, tris, escolher=None, eixoV=None, alisar=1, subdiv=0, esculpir=None):
+        """subdiv + esculpir(P, N)->altura: esculpe numa copia densa, reduz para "tris" e herda as normais da copia densa"""
         g = openvdb.FloatGrid(s.vox * 3); g.copyFromArray(np.clip(s.d, -s.vox * 3, s.vox * 3).astype(np.float32)); v, q = g.convertToQuads(0.)
         v = v * s.vox + s.a; me = bpy.data.meshes.new(nome); me.from_pydata([(x, -z, y) for x, y, z in v.tolist()], [], q.tolist()); me.update()
         ob = bpy.data.objects.new(nome, me); bpy.context.collection.objects.link(ob)
         bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
         if alisar: a = ob.modifiers.new("s", "SMOOTH"); a.iterations = alisar; a.factor = .5
-        n = len(q) * 2
+        tris = int(tris * DETALHE); n = len(q) * 2; alta = None
+        if subdiv and DETALHE == 1.:
+            a = ob.modifiers.new("Subdivisao", "SUBSURF"); a.levels = a.render_levels = subdiv; densa = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); ob.modifiers.clear(); ob.data = me = densa
+            if esculpir:
+                P = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", P); N = np.zeros_like(P); me.vertex_normals.foreach_get("vector", N); P, N = P.reshape(-1, 3), N.reshape(-1, 3); gd = lambda A: A[:, [0, 2, 1]] * arr(1, 1, -1)
+                me.vertices.foreach_set("co", (P + N * esculpir(gd(P), gd(N))[:, None]).astype(np.float32).ravel()); me.update()
+            for p in me.polygons: p.use_smooth = True
+            n = len(me.polygons) * 2; alta = bpy.data.objects.new(nome + "_alta", me.copy()); bpy.context.collection.objects.link(alta)
         if n > tris: a = ob.modifiers.new("d", "DECIMATE"); a.ratio = tris / n
+        if alta: a = ob.modifiers.new("n", "DATA_TRANSFER"); a.object = alta; a.use_loop_data = True; a.data_types_loops = {"CUSTOM_NORMAL"}; a.loop_mapping = "POLYINTERP_NEAREST"
         dg = bpy.context.evaluated_depsgraph_get(); novo = bpy.data.meshes.new_from_object(ob.evaluated_get(dg)); ob.modifiers.clear(); ob.data = novo; me = novo
+        if alta: bpy.data.objects.remove(alta)
         mats = mat if isinstance(mat, list) else [mat]; me.materials.clear()
         for m in mats: me.materials.append(material(m))
         uv = me.uv_layers.new(name="UVMap")
@@ -60,13 +83,16 @@ def esqueleto(ossos):
         b = a.edit_bones.new(n); b.head = g2b(h); b.tail = g2b(t)
         if p: b.parent = a.edit_bones[p]
     bpy.ops.object.mode_set(mode="OBJECT"); return o
-def pesar(ob, arm, ossos, usar=None, sig=.05, rigido=None):
+def pesar(ob, arm, ossos, usar=None, sig=.05, rigido=None, musculos=None):
     me = ob.data; ob.parent = arm; ob.modifiers.new("Armature", "ARMATURE").object = arm; nomes = [n for n in ossos if (rigido == n if rigido else usar(n))]
     for n in nomes: ob.vertex_groups.new(name=n)
     if rigido: ob.vertex_groups[rigido].add(range(len(me.vertices)), 1., "REPLACE"); return
     V = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", V); V = V.reshape(-1, 3)[:, [0, 2, 1]] * arr(1, 1, -1); D = []
     for n in nomes: a, b = arr(*ossos[n][1]), arr(*ossos[n][2]); v = b - a; t = np.clip((V - a) @ v / (v @ v), 0, 1); D.append(np.linalg.norm(V - a - t[:, None] * v, axis=1))
-    D = np.array(D).T; m = D.min(1, keepdims=True); W = np.exp(-((D - m) / sig) ** 2 * 1.) ; ordem = np.argsort(-W, 1)[:, :4]
+    D = np.array(D).T; m = D.min(1, keepdims=True); W = np.exp(-((D - m) / sig) ** 2 * 1.) ; W /= W.sum(1, keepdims=True)
+    for n, (_, a, b, r) in (musculos or {}).items():   # cada musculo assume a pele em volta do seu ventre
+        ob.vertex_groups.new(name=n); nomes.append(n); t, d = no_eixo(V, a, b); q = np.clip((1.75 - d / r) / 1.05, 0, 1); w = .8 * q * q * (3 - 2 * q) * np.maximum(np.sin(math.pi * t), 0) ** .7; W = np.hstack([W * (1 - w)[:, None], w[:, None]])
+    ordem = np.argsort(-W, 1)[:, :4]
     for i in range(len(V)):
         w = W[i, ordem[i]]; w = w / w.sum()
         for j, x in zip(ordem[i], w):
@@ -121,7 +147,13 @@ def jogador():
             for p in a[1:3]:
                 for e in (-.0022, .0022): S.cap((p[0] + e, p[1] + r * 1.25, p[2] - r * .55), (p[0] + e, p[1] + r * 1.25, p[2] + r * .55), .0009, .0009, .002, "-")
         for z in (-.02, 0., .02): S.cap(w(.035, .0125, z * .6), w(.078, .013, z), .0014, .0018, .008)
-        h = S.malha("Mao" + l, "pele", 9000, alisar=2); pesar(h, arm, O, lambda n: n == "mao" + l or (n[-1] == l and n[-2] in "12"), .0075)
+        juntas = [Vector(a[k]) for d, (a, r) in X.items() if d[-1] == l for k in (1, 2)]
+        def pele(P, N):
+            dorso = np.clip(N[:, 1] * 1.6, 0, 1); x = np.abs(P[:, 0]) - .73; palma = np.clip(-N[:, 1] * 1.6, 0, 1); meio = np.clip((x + .02) / .02, 0, 1) * np.clip((.085 - x) / .02, 0, 1)
+            h_ = .00065 * veias(P * arr(.45, 1, 1), 95, 21, .16) * dorso * meio - .0005 * veias(P, 60, 40, .07) * palma * meio + .00012 * ondas(P, 1500, 5)
+            for j in juntas: d = P - arr(*j); h_ += .00022 * np.sin(d[:, 0] * 2600) * np.exp(-(np.linalg.norm(d, axis=1) / .008) ** 2) * dorso
+            return h_
+        h = S.malha("Mao" + l, "pele", 12000, alisar=2, subdiv=1, esculpir=pele); pesar(h, arm, O, lambda n: n == "mao" + l or (n[-1] == l and n[-2] in "12"), .0075)
         for d, (a, r) in X.items():
             if d[-1] != l: continue
             p, q = Vector(a[3]), Vector(a[2]); u = (p - q).normalized(); c0 = p - u * .001 + Vector((0, r * .62, 0)); m = Malha("Unha_" + d); lado = u.cross(Vector((0, 1, 0))); g = []
@@ -176,6 +208,14 @@ def monstro():
             O[f"braco_{n}{l}"] = ("peito", (s * x0, y, z), (s * x1, y, z)); O[f"ante_{n}{l}"] = (f"braco_{n}{l}", (s * x1, y, z), (s * x2, y, z)); O[f"mao_{n}{l}"] = (f"ante_{n}{l}", (s * x2, y, z), (s * (x2 + .12), y, z))
             for k in range(4): a = (k - 1.2) * .5; q = [(s * (x2 + .1), y, z + math.sin(a) * .05), (s * (x2 + .1 + .16 * math.cos(a)), y + .015, z + math.sin(a) * .16), (s * (x2 + .1 + .36 * math.cos(a * .8)), y - .05, z + math.sin(a * .8) * .3)]; O[f"garra{k}_{n}{l}"] = (f"mao_{n}{l}", q[0], q[2]); X.append((q, l, k))
         O["coxa" + l] = ("quadril", (s * .15, 1.32, .05), (s * .2, .82, -.14)); O["canela" + l] = ("coxa" + l, (s * .2, .82, -.14), (s * .2, .38, .2)); O["pe" + l] = ("canela" + l, (s * .2, .38, .2), (s * .2, .06, .02)); O["dedos" + l] = ("pe" + l, (s * .2, .06, .02), (s * .2, .03, -.24))
+    # musculos: {osso: (pai, origem, insercao, raio)}. O jogo incha cada um conforme a articulacao dobra (scripts/musculos.gd)
+    M = {}
+    for l, s in (("E", -1), ("D", 1)):
+        M["mus_deltoide" + l] = ("braco_sup" + l, (s * .2, 2.12, .0), (s * .44, 2.115, .0), .062); M["mus_peitoral" + l] = ("peito", (s * .05, 1.99, -.125), (s * .21, 2.06, -.07), .055)
+        M["mus_biceps_sup" + l] = ("braco_sup" + l, (s * .36, 2.085, -.038), (s * .74, 2.08, -.032), .044); M["mus_triceps_sup" + l] = ("braco_sup" + l, (s * .34, 2.08, .04), (s * .7, 2.08, .038), .04)
+        M["mus_biceps_inf" + l] = ("braco_inf" + l, (s * .27, 1.765, -.05), (s * .54, 1.76, -.046), .035); M["mus_triceps_inf" + l] = ("braco_inf" + l, (s * .27, 1.76, .012), (s * .52, 1.76, .014), .032)
+        M["mus_quadriceps" + l] = ("coxa" + l, (s * .165, 1.27, -.035), (s * .207, .9, -.165), .066); M["mus_isquiotibial" + l] = ("coxa" + l, (s * .165, 1.24, .095), (s * .2, .92, -.05), .055); M["mus_panturrilha" + l] = ("canela" + l, (s * .2, .765, -.06), (s * .2, .55, .11), .05)
+    for n, (p, a, b, r) in M.items(): O[n] = (p, a, b)
     arm = esqueleto(O); S = Sdf((-1.7, 0, -.4), (1.7, 2.45, .38), .0115)
     S.eli((0, 1.34, .06), (.17, .13, .12), .08).linha([(0, 1.36, .07), (0, 1.55, .1), (0, 1.72, .09)], [.1, .078, .1], .06).eli((0, 1.93, .02), (.2, .24, .165), .08).linha([(0, 2.1, .02), (0, 2.22, -.07), (0, 2.33, -.2)], [.12, .072, .075], .06)
     for k in range(6):
@@ -191,8 +231,19 @@ def monstro():
         for k in (-1, 0, 1): S.linha([(s * .2, .07, -.0), (s * .2 + k * .06, .055, -.12), (s * .2 + k * .085, .03, -.21)], [.04, .032, .02], .02)
         S.cap((s * .2, .06, .02), (s * .2, .03, .12), .03, .014, .02)
     for q, l, k in X: S.linha(q, [.03, .025, .019], .014)
+    for p, a, b, r in M.values(): a_, b_ = Vector(a), Vector(b); S.linha([tuple(a_), tuple(a_.lerp(b_, .28)), tuple(a_.lerp(b_, .6)), tuple(b_)], [r * .35, r * .95, r * .9, r * .25], .022)
+    def couro(P, N):
+        """fibras ao longo dos musculos, veias saltadas, pregas nas articulacoes e pele irregular"""
+        h = .0024 * veias(P, 17, 60, .1) + .0011 * ondas(P, 170, 70) + .0016 * ondas(P, 75, 71)
+        for p, a, b, r in M.values():
+            a, b = arr(*a), arr(*b); v = (b - a) / np.linalg.norm(b - a); u = np.cross(v, arr(.31, .57, .76)); u /= np.linalg.norm(u); w = np.cross(v, u); t, d = no_eixo(P, a, b); q = P - a
+            fibra = np.sin(np.arctan2(q @ w, q @ u) * 15 + t * 2.5 + ondas(P, 30, 72) * .8); h += .0032 * fibra * np.exp(-np.maximum(d / r - .9, 0) ** 2 * 9) * np.maximum(np.sin(math.pi * t), 0) ** .6
+        for n, (p, a, b) in O.items():
+            if not n.startswith(("ante_", "canela", "mao_", "pescoco", "pe")) or n == "peito": continue
+            a, b = arr(*a), arr(*b); v = (b - a) / np.linalg.norm(b - a); q = P - a; h += .0028 * np.sin((q @ v) * 330 + ondas(P, 28, 73)) * np.exp(-(np.linalg.norm(q, axis=1) / .075) ** 2)
+        return h
     r = np.random.default_rng(3); F = [(r.uniform(-1, 1, 3) * 34, r.uniform(0, 6.28)) for _ in range(9)] + [(r.uniform(-1, 1, 3) * 80, r.uniform(0, 6.28)) for _ in range(8)]
-    S.soma(lambda x, y, z: .0008 * sum(np.sin(a[0] * x + a[1] * y + a[2] * z + f) for a, f in F) * (1 / 1.6)); t = S.malha("Corpo", "monstro", 30000); pesar(t, arm, O, lambda n: not n.startswith(("placa", "garra", "cabeca")), .05)
+    S.soma(lambda x, y, z: .0008 * sum(np.sin(a[0] * x + a[1] * y + a[2] * z + f) for a, f in F) * (1 / 1.6)); t = S.malha("Corpo", "monstro", 42000, subdiv=1, esculpir=couro); pesar(t, arm, O, lambda n: not n.startswith(("placa", "garra", "cabeca", "mus_")), .05, musculos=M)
     m = Malha("Garras")
     for i, (q, l, k) in enumerate(X):
         a, b = Vector(q[1]), Vector(q[2]); m = Malha("Garra"); m.cil(tuple(b - (b - a) * .25), tuple(b), .0135, .008, "garra", 8, False); m.cil(tuple(b), tuple(b + (b - a).normalized() * .09 + Vector((0, -.05, 0))), .008, .0008, "garra", 8, False); n = [n for n in O if n.startswith("garra") and (Vector(O[n][2]) - b).length < .001][0]; pesar(m.objeto(suave=80), arm, O, rigido=n)
@@ -210,6 +261,14 @@ def monstro():
         S = Sdf((-.16, 2.15, -.76), (.16, 2.54, -.0), .0055); S.eli((0, 2.36, -.36), (.105, .125, .35), .02); S.eli((0, 2.35, -.35), (.088, .103, .32), .01, "-"); x, y, z = np.meshgrid(*S.ax, indexing="ij"); y0 = 2.325 + .03 * np.sin(z * 18)
         S.d = np.maximum(np.maximum(S.d, .004 - x * sx + .006 * np.sin(z * 40)), .004 - (y - y0) * sy); S.d = np.maximum(S.d, z + .09)
         S.d += .004 * np.sin(z * 42 + np.abs(x) * 34) * np.clip((-z - .1) * 5, 0, 1); pesar(S.malha(n[:1].upper() + n[1:], "monstro", 3600), arm, O, rigido=n)
+
+@modelo
+def monstro_multidao():
+    """versao leve da criatura, usada pela multidao (ver ferramentas_godot/assar_multidao.gd)"""
+    global DETALHE
+    DETALHE = .09; monstro(); DETALHE = 1.
+    for o in list(bpy.data.objects):
+        if o.name.startswith(("Dentes", "Miolo", "Unhas")): bpy.data.objects.remove(o)
 
 # ---------------------------------------------------------------- nave
 @modelo

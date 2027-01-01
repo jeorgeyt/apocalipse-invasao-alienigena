@@ -18,9 +18,11 @@ E durante a abertura pula a cena.
 - `cenas/prologo.tscn`: a casa e a cidade, editáveis na Godot.
 - `fonte/blender/modelos/*.blend`: modelos editáveis. Exporte por cima do `.gltf` de mesmo nome em `assets/modelos`.
 - `scripts/corpo.gd`, `monstro.gd`, `gato.gd`: animação feita por código (cinemática inversa).
+- `scripts/musculos.gd` (músculos da criatura), `multidao.gd` (multidão do final), `luz_area.gd` (TV e janelas).
 
 ## Ferramentas (Git Bash, na raiz)
 - `fonte/ferramentas/gerar_modelos.sh [modelo]` recria cenário a partir de `fonte/blender/cenario.py`; personagens em `personagens.py`. **Sobrescreve o `.blend` e o `.gltf` de mesmo nome.**
+- Personagens: `blender -b --python fonte/blender/personagens.py -- monstro`. Depois de mudar a criatura ou `monstro.gd`, rode também `-- monstro_multidao`, `importar` e `godot.sh --headless res://ferramentas_godot/assar_multidao.tscn`.
 - `fonte/ferramentas/godot.sh importar` e `godot.sh montar`. **`montar` recria `cenas/*.tscn` e apaga edições manuais nelas.**
 - `fonte/ferramentas/godot.sh --headless res://ferramentas_godot/teste.tscn` joga o prólogo inteiro e confere tudo.
 

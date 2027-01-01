@@ -49,7 +49,7 @@
 	],
 	"meshes":[
 		{
-			"name":"Caneca",
+			"name":"Mesh",
 			"primitives":[
 				{
 					"attributes":{
@@ -78,149 +78,149 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":325,
+			"count":1064,
 			"max":[
-				0.07093710452318192,
-				0.09000000357627869,
-				0.03999999910593033
+				0.07045510411262512,
+				0.09000001847743988,
+				0.03945991024374962
 			],
 			"min":[
-				-0.03959285840392113,
+				-0.03945920988917351,
 				0,
-				-0.03999999910593033
+				-0.03945991024374962
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":325,
+			"count":1064,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":325,
+			"count":1064,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5126,
-			"count":325,
+			"count":1064,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":4,
 			"componentType":5123,
-			"count":984,
+			"count":3684,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":34,
+			"count":127,
 			"max":[
-				0.03550000116229057,
-				0.06199999898672104,
-				0.03550000116229057
+				0.03459924831986427,
+				0.06200001761317253,
+				0.034599244594573975
 			],
 			"min":[
-				-0.03550000116229057,
+				-0.03459924831986427,
 				0.06199999898672104,
-				-0.03550000116229057
+				-0.03459924831986427
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":34,
+			"count":127,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":7,
 			"componentType":5126,
-			"count":34,
+			"count":127,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":34,
+			"count":127,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":9,
 			"componentType":5123,
-			"count":96,
+			"count":300,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":3900,
+			"byteLength":12768,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3900,
-			"byteOffset":3900,
+			"byteLength":12768,
+			"byteOffset":12768,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2600,
-			"byteOffset":7800,
+			"byteLength":8512,
+			"byteOffset":25536,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":5200,
-			"byteOffset":10400,
+			"byteLength":17024,
+			"byteOffset":34048,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1968,
-			"byteOffset":15600,
+			"byteLength":7368,
+			"byteOffset":51072,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":408,
-			"byteOffset":17568,
+			"byteLength":1524,
+			"byteOffset":58440,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":408,
-			"byteOffset":17976,
+			"byteLength":1524,
+			"byteOffset":59964,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":272,
-			"byteOffset":18384,
+			"byteLength":1016,
+			"byteOffset":61488,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":544,
-			"byteOffset":18656,
+			"byteLength":2032,
+			"byteOffset":62504,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":192,
-			"byteOffset":19200,
+			"byteLength":600,
+			"byteOffset":64536,
 			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":19392,
+			"byteLength":65136,
 			"uri":"caneca.bin"
 		}
 	]

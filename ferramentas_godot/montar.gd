@@ -27,7 +27,7 @@ func som(nome: String, pai: Node, bus: String, tres_d := false) -> Node:
 	n.bus = bus; return add(n, nome, pai)
 
 func luz(nome: String, p: Vector3, energia: float, alc: float, cor := Color(1.0, 0.72, 0.42), principal := false) -> void:
-	var l := OmniLight3D.new(); l.light_color = cor; l.light_energy = energia; l.omni_range = alc; l.omni_attenuation = 1.1; l.shadow_enabled = principal; l.shadow_bias = 0.04; l.light_size = 0.04; l.light_volumetric_fog_energy = 0.4
+	var l := OmniLight3D.new(); l.light_color = cor; l.light_energy = energia; l.omni_range = alc; l.omni_attenuation = 1.1; l.shadow_enabled = principal; l.shadow_bias = 0.04; l.light_size = 0.09; l.light_volumetric_fog_energy = 0.4
 	l.add_to_group("luz_casa", true)
 	if principal: l.set_meta("principal", true)
 	add(l, nome, casa, p)
@@ -43,11 +43,12 @@ func gaveta(nome: String, pai: Node, m: String, p: Vector3, w: float, h: float, 
 func nota(nome: String, pai: Node, p: Vector3, ry: float, chave: String, acao := "Ler", rx := 0.0, prio := 0.0) -> void:
 	var n := inter(nome, pai, p, ry, "nota", {"chave": chave, "acao": acao, "caixa": Vector3(0.09, 0.03, 0.12), "prioridade": prio}); n.rotation_degrees.x = rx; mod("folha_papel", n, Vector3.ZERO, 0, 1, "Modelo")
 
-func altura(x: float, z: float) -> float:
-	var y := -0.45 - 11.0 * smoothstep(13.0, 85.0, -z); var d := Vector2(x, z - 3.0).length()
-	y += smoothstep(18.0, 70.0, d) * (sin(x * 0.031 + 1.0) * cos(z * 0.027) * 1.8 + sin(x * 0.011) * 1.5)
-	var s := sin(x * 0.012 + 2.0) * 0.5 + sin(x * 0.031) * 0.25 + sin(z * 0.017 + x * 0.006) * 0.3
-	return y + smoothstep(190.0, 420.0, d) * (30.0 + 22.0 * s) + 16.0 * smoothstep(45.0, 160.0, z) * (1.0 + 0.3 * s)
+func altura(x: float, z: float) -> float: return Relevo.altura(x, z)
+
+func area(nome: String, pai: Node, p: Vector3, ry: float, tam: Vector2, n: Vector2i, alc: float, forca: float, cor := Color.WHITE) -> void:
+	var l := Node3D.new(); scr(l, "luz_area", {"tamanho": tam, "amostras": n, "alcance": alc, "energia": forca, "cor": cor}); add(l, nome, pai, p, ry)
+	l.sombra = nome in ["Luz", "JanelaLuzVaranda"]   # as outras so preenchem: sombra custa caro
+	if nome.begins_with("Janela"): l.set_meta("forca", forca); l.add_to_group("luz_janela", true)
 
 func _ready() -> void:
 	rng.seed = 7; raiz = Node3D.new(); raiz.name = "Prologo"
@@ -70,7 +71,7 @@ func _clima() -> void:
 	var w := WorldEnvironment.new(); w.environment = e; add(w, "Mundo", c)
 	var l := DirectionalLight3D.new(); l.light_color = Color(1.0, 0.56, 0.27); l.light_energy = 2.6; l.shadow_enabled = true; l.directional_shadow_max_distance = 70.0; l.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS; l.light_angular_distance = 0.6; l.shadow_blur = 1.3
 	add(l, "Sol", c); l.transform = Transform3D().looking_at(Vector3(0.22, -0.14, 1.0))
-	var r := DirectionalLight3D.new(); r.light_color = Color(0.66, 0.75, 1.0); r.light_energy = 0.0; r.shadow_enabled = true; r.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; r.directional_shadow_max_distance = 40.0; r.visible = false; r.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY; add(r, "Clarao", c)
+	var r := DirectionalLight3D.new(); r.light_color = Color(0.66, 0.75, 1.0); r.light_energy = 0.0; r.shadow_enabled = true; r.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; r.directional_shadow_max_distance = 40.0; r.light_angular_distance = 1.2; r.visible = false; r.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY; add(r, "Clarao", c)
 	for q in [["ChuvaFora", "Fora"], ["ChuvaTelhado", "Casa"], ["Vento", "Fora"]]: som(q[0], c, q[1])
 	# chuva: quatro volumes em volta da casa (nunca por cima do telhado)
 	var gota := QuadMesh.new(); gota.size = Vector2(0.006, 0.5); var gm := StandardMaterial3D.new(); gm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; gm.albedo_color = Color(0.7, 0.77, 0.88, 0.17); gm.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y; gm.billboard_keep_scale = true; gm.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA; gm.distance_fade_min_distance = 0.8; gm.distance_fade_max_distance = 4.0; gota.material = gm
@@ -108,7 +109,7 @@ func _casa() -> void:
 		if k == 1: nota("Jornal", g, Vector3(0.05, -0.108, 0.17), 170, "jornal", "Ler recorte de jornal")
 		if k == 2: mod("caneca", g, Vector3(0.1, -0.11, 0.14))
 	mod("radio", rk, Vector3(-0.68, 0.5, 0.02), 12)
-	var tv := inter("TV", casa, Vector3(-4.86, 1.28, 2.4), -90, "tv"); mod("tv", tv, Vector3(0, 0, -0.02), 0, 1, "Modelo"); som("Som", tv, "Casa", true); var lt := OmniLight3D.new(); lt.light_color = Color(0.55, 0.7, 1.0); lt.omni_range = 4.5; lt.light_specular = 0.0; add(lt, "Luz", tv, Vector3(0, 0, -0.5))
+	var tv := inter("TV", casa, Vector3(-4.86, 1.28, 2.4), -90, "tv"); mod("tv", tv, Vector3(0, 0, -0.02), 0, 1, "Modelo"); som("Som", tv, "Casa", true); area("Luz", tv, Vector3(0, 0, -0.06), 0, Vector2(1.15, 0.65), Vector2i(2, 1), 5.5, 2.2, Color(0.55, 0.7, 1.0))
 	mod("poltrona", casa, Vector3(-4.15, 0, 0.85), -135); mod("estante", casa, Vector3(-4.76, 0, 4.25), -90); mod("planta_vaso", casa, Vector3(-0.25, 0, 0.45)); mod("cortina", casa, Vector3(-1.8, 2.36, 0.16))
 	var cl := add(Node3D.new(), "MesaLateral", casa, Vector3(-0.22, 0, 3.55)) as Node3D; mod("criado_mudo", cl); gaveta("Gaveta1", cl, "gaveta_criado", Vector3(0, 0.4325, -0.176), 0.46, 0.195); gaveta("Gaveta2", cl, "gaveta_criado", Vector3(0, 0.2375, -0.176), 0.46, 0.195); mod("abajur", cl, Vector3(0.02, 0.56, 0.02))
 	var ap := add(Node3D.new(), "Aparador", casa, Vector3(0.72, 0, 0.29), 180) as Node3D; mod("aparador", ap, Vector3.ZERO, 0, 1, "Movel"); mod("vaso_flores", ap, Vector3(-0.3, 0.82, 0.02)); var f3 := mod("foto_3", ap, Vector3(0.12, 0.93, 0.03), 180); f3.rotation_degrees.x = 10
@@ -135,7 +136,8 @@ func _casa() -> void:
 	var bl := inter("Balde", casa, Vector3(2.15, 0, 9.35), 0, "interativo", {"acao": "Pegar o balde", "caixa": Vector3(0.15, 0.15, 0.15), "centro": Vector3(0, 0.14, 0)}); mod("balde", bl, Vector3.ZERO, 30, 1, "Modelo")
 	# --- varanda
 	mod("cadeira_balanco", casa, Vector3(-4.1, 0, -1.3), 160); mod("planta_vaso", casa, Vector3(-0.1, 0, -0.45), 60, 1, "PlantaVaranda"); mod("planta_vaso", casa, Vector3(4.4, 0, -0.5), 200, 1.15, "PlantaVaranda2")
-	# --- luzes
+	# --- luzes (as janelas sao luzes de area; a cor segue o ceu, ver clima.gd)
+	area("JanelaLuzVaranda", casa, Vector3(-1.8, 1.2, 0.24), 180, Vector2(2.2, 1.9), Vector2i(1, 1), 5.5, 1.5); area("JanelaLuzCozinha", casa, Vector3(3.2, 1.55, 0.1), 180, Vector2(1.5, 1.0), Vector2i(2, 1), 4.5, 0.8); area("JanelaLuzQuarto", casa, Vector3(-2.8, 1.55, 9.72), 0, Vector2(1.3, 1.0), Vector2i(2, 1), 4.0, 0.9)
 	luz("LuzAbajur", Vector3(-0.2, 0.92, 3.57), 1.5, 5.5, Color(1.0, 0.66, 0.36), true)
 	for q in [["Cozinha", Vector3(2.75, 2.75, 2.6), 1.9, 5.5, true], ["Corredor", Vector3(-1.0, 2.75, 5.65), 1.0, 5.0, false], ["Quarto", Vector3(-2.7, 2.75, 7.9), 1.1, 5.0, false], ["Servico", Vector3(3.2, 2.75, 8.2), 1.1, 4.5, false], ["Banheiro", Vector3(0.5, 2.75, 8.0), 0.9, 3.5, false]]:
 		mod("luminaria", casa, q[1], 0, 1, "Luminaria" + q[0]); luz("Luz" + q[0], q[1] - Vector3(0, 0.62, 0), q[2], q[3], Color(1.0, 0.76, 0.48), q[4])
@@ -181,6 +183,7 @@ func _cidade() -> void:
 			if t == "tufo_capim": n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add(n, "%s%d" % [t.to_pascal_case(), i], c); i += 1
 		cena.free()
+	add(scr(MultiMeshInstance3D.new(), "multidao"), "Multidao", c)
 	# limites do quintal
 	var b := StaticBody3D.new(); add(b, "Limites", c)
 	for q in [[Vector3(0, 1, -7.4), Vector3(30, 4, 0.2)], [Vector3(0, 1, 13), Vector3(30, 4, 0.2)], [Vector3(-13.6, 1, 3), Vector3(0.2, 4, 22)], [Vector3(13.6, 1, 3), Vector3(0.2, 4, 22)]]: var s := BoxShape3D.new(); s.size = q[1]; var k := CollisionShape3D.new(); k.shape = s; add(k, "Limite", b, q[0])

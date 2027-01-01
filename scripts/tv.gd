@@ -56,4 +56,4 @@ func _process(dt: float) -> void:
 	if not ligada: return
 	_faixa.position.x -= dt * 95.0
 	if _faixa.position.x < -_faixa.size.x: _faixa.position.x = 640.0
-	$Luz.light_energy = 0.7 + 0.25 * sin(Time.get_ticks_msec() * 0.004) + randf() * 0.3 * chiado
+	$Luz.energia = 4.2 + 0.7 * sin(Time.get_ticks_msec() * 0.004) + randf() * 1.2 * chiado

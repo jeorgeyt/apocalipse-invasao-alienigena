@@ -11,6 +11,7 @@ var _pulou := false
 @onready var gato: Gato = $Casa/Gato
 @onready var monstro: Monstro = $Monstro
 @onready var ovni: Ovni = $Ovni
+@onready var multidao: Multidao = $Cidade/Multidao
 @onready var tv: Tv = $Casa/TV
 @onready var porta_varanda: Porta = $Casa/PortaVaranda
 @onready var cam: Camera3D = $Jogador/Camera
@@ -147,7 +148,10 @@ func _revelacao() -> void:
 	t = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT); t.tween_property(ovni, "global_position", Vector3(-63, 24, -225), 7.0); t.tween_property(ovni, "luz", 1.0, 5.0)
 	hud.falar("Meu Deus…", 2.4); await get_tree().create_timer(4.6).timeout
 	clima.raio(1.3, Vector3(-0.15, 0.3, -1), 1.5); await get_tree().create_timer(2.2).timeout
-	t = create_tween(); t.tween_property(ovni, "feixe", 1.0, 1.6); hud.falar("Não é o vento. Nunca foi.", 2.8); await get_tree().create_timer(4.0).timeout
+	t = create_tween(); t.tween_property(ovni, "feixe", 1.0, 1.6); hud.falar("Não é o vento. Nunca foi.", 2.8); await get_tree().create_timer(2.2).timeout
+	# o relampago mostra a multidao subindo da cidade; a camera sobe porque a travessa da porta cobria a rua
+	clima.raio(1.3, Vector3(0.1, 0.5, 0.8), 1.2); multidao.comecar(); jogador.virar_para(Vector3(-4, 0.2, -30), 1.4); create_tween().tween_property(cam, "position:y", 1.66, 1.2).set_trans(Tween.TRANS_SINE); await get_tree().create_timer(1.6).timeout
+	hud.falar("Tem gente na rua… não. Aquilo não é gente.", 3.0); clima.raio(1.1, Vector3(-0.3, 0.5, 0.7), 1.6); await get_tree().create_timer(3.2).timeout
 	# a criatura: cada relampago, mais perto
 	monstro.visible = true; monstro.ameaca = 0.0; monstro.global_position = Vector3(-3.3, -0.45, -9.5); monstro.rotation.y = PI
 	jogador.virar_para(Vector3(-3.2, 1.2, -9.5), 1.0); Jogo.tocar("monstro_cliques", monstro, 4.0, 0.9); await get_tree().create_timer(1.1).timeout

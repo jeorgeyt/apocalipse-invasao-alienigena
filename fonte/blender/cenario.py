@@ -141,12 +141,12 @@ def sofa():
     m.almofada((0, .27, 0), (L, .26, .92), "sofa", .18); m.almofada((0, .56, .36), (L - .1, .72, .26), "sofa", .25)
     for s in (-1, 1): m.almofada((s * (L / 2 - .12), .4, 0), (.27, .5, .94), "sofa", .28)
     for s in (-1, 1): m.almofada((s * .5, .43, -.08), (.99, .19, .74), "sofa", .22); m.em(s * .5, .66, .21, rx=8); m.almofada((0, 0, 0), (.97, .45, .2), "sofa", .3); m.fim()
-    m.objeto()
+    m.objeto(subdiv=1)
     m = Malha("Pes")
     for x in (-1.1, 1.1):
         for z in (-.36, .36): m.cil((x, 0, z), (x, .16, z), .022, .032, "madeira_escura", 10)
     m.objeto()
-    m = Malha("Almofadas"); m.em(.98, .63, .02, ry=24, rz=-28); m.almofada((0, 0, 0), (.42, .4, .15), "manta", .55); m.fim(); m.objeto()
+    m = Malha("Almofadas"); m.em(.98, .63, .02, ry=24, rz=-28); m.almofada((0, 0, 0), (.42, .4, .15), "manta", .55); m.fim(); m.objeto(subdiv=1)
     # manta jogada no encosto
     m = Malha("Manta"); n, k = 28, 22; g = []
     prof = [(-.22, .535), (.06, .54), (.13, .62), (.19, .8), (.27, .935), (.38, .945), (.5, .9), (.505, .7), (.51, .45)]
@@ -166,7 +166,7 @@ def poltrona():
     for s in (-1, 1): m.almofada((s * .37, .46, -.02), (.18, .42, .82), "couro", .3)
     for x in (-.32, .32):
         for z in (-.32, .32): m.cil((x, 0, z), (x, .2, z), .02, .03, "madeira_escura", 10)
-    m.objeto(); colisor("Col", (-.45, 0, -.44), (.45, .95, .46))
+    m.objeto(subdiv=1); colisor("Col", (-.45, 0, -.44), (.45, .95, .46))
 @modelo
 def mesa_centro():
     m = Malha("Mesa"); m.caixa((-.55, .37, -.3), (.55, .41, .3), "madeira_escura"); m.caixa((-.5, .13, -.26), (.5, .15, .26), "madeira_escura")
@@ -227,7 +227,7 @@ def estante():
     b.objeto(); colisor("Col", (-w / 2, 0, -d / 2), (w / 2, h, d / 2))
 @modelo
 def vaso_flores():
-    m = Malha("Vaso"); m.torno((0, 0, 0), [(0, 0), (.055, 0), (.085, .06), (.09, .12), (.05, .2), (.045, .24), (.06, .27), (.052, .27), (.038, .23), (0, .2)], "azul", 24); m.objeto(suave=60)
+    m = Malha("Vaso"); m.torno((0, 0, 0), [(0, 0), (.055, 0), (.085, .06), (.09, .12), (.05, .2), (.045, .24), (.06, .27), (.052, .27), (.038, .23), (0, .2)], "azul", 24); m.objeto(suave=60, subdiv=1)
     r = random.Random(3); f = Malha("Flores")
     for k in range(17):
         a = r.uniform(0, 6.28); d = r.uniform(.03, .17); h = r.uniform(.42, .62); p0 = Vector((0, .2, 0)); p2 = Vector((math.cos(a) * d, h, math.sin(a) * d)); p1 = Vector((math.cos(a) * d * .3, .38, math.sin(a) * d * .3))
@@ -243,19 +243,19 @@ def vaso_flores():
     f.objeto(suave=180)
 @modelo
 def planta_vaso():
-    m = Malha("Vaso"); m.torno((0, 0, 0), [(0, 0), (.14, 0), (.19, .3), (.21, .3), (.21, .34), (.18, .34), (.17, .3), (0, .3)], "telha", 20); m.torno((0, .295, 0), [(.175, 0), (0, .015)], "terra", 16); m.objeto(); r = random.Random(8); f = Malha("Folhas")
+    m = Malha("Vaso"); m.torno((0, 0, 0), [(0, 0), (.14, 0), (.19, .3), (.21, .3), (.21, .34), (.18, .34), (.17, .3), (0, .3)], "telha", 20); m.torno((0, .295, 0), [(.175, 0), (0, .015)], "terra", 16); m.objeto(subdiv=1); r = random.Random(8); f = Malha("Folhas")
     for k in range(34):
         a = k * 2.4; L = r.uniform(.35, .75); inc = r.uniform(.3, 1.1); w = r.uniform(.025, .045); p = [Vector((math.cos(a) * L * inc * t * .75, .3 + L * (t - .45 * inc * t * t), math.sin(a) * L * inc * t * .75)) for t in (0, .3, .6, .85, 1)]; la = Vector((-math.sin(a), 0, math.cos(a)))
         for j, (w0, w1) in enumerate(((.3, .9), (.9, 1), (1, .6), (.6, .02))): f.quad([p[j] - la * w * w0, p[j] + la * w * w0, p[j + 1] + la * w * w1, p[j + 1] - la * w * w1], "verde_folha", dupla=True)
     f.objeto(suave=180)
 @modelo
 def abajur():
-    m = Malha("Base"); m.torno((0, 0, 0), [(0, 0), (.075, 0), (.075, .015), (.02, .03), (.035, .09), (.045, .14), (.02, .2), (.009, .22), (.009, .3), (0, .3)], "latao", 20); m.objeto(suave=60)
-    c = Malha("Cupula"); c.torno((0, .24, 0), [(.15, 0), (.095, .2)], "cupula", 24); c.torno((0, .24, 0), [(.093, .2), (.148, 0)], "cupula", 24); c.torno((0, .27, 0), [(0, 0), (.028, .03), (.028, .06), (0, .09)], "lampada", 12); c.objeto()
+    m = Malha("Base"); m.torno((0, 0, 0), [(0, 0), (.075, 0), (.075, .015), (.02, .03), (.035, .09), (.045, .14), (.02, .2), (.009, .22), (.009, .3), (0, .3)], "latao", 20); m.objeto(suave=60, subdiv=1)
+    c = Malha("Cupula"); c.torno((0, .24, 0), [(.15, 0), (.095, .2)], "cupula", 24); c.torno((0, .24, 0), [(.093, .2), (.148, 0)], "cupula", 24); c.torno((0, .27, 0), [(0, 0), (.028, .03), (.028, .06), (0, .09)], "lampada", 12); c.objeto(subdiv=1)
 @modelo
 def luminaria():
     m = Malha("Luminaria"); m.cil((0, 0, 0), (0, -.03, 0), .06, .06, "latao", 20); m.cil((0, -.03, 0), (0, -.3, 0), .006, .006, "ferro", 8); m.torno((0, -.46, 0), [(.19, 0), (.17, .06), (.07, .14), (.03, .17), (0, .17)], "verde", 24); m.torno((0, -.46, 0), [(0, .16), (.065, .135), (.165, .055), (.187, 0)], "branco", 24)
-    m.objeto(suave=60); l = Malha("Bulbo"); l.torno((0, -.45, 0), [(0, 0), (.03, .02), (.035, .05), (.02, .1), (0, .1)], "lampada", 12); l.objeto(suave=80)
+    m.objeto(suave=60, subdiv=1); l = Malha("Bulbo"); l.torno((0, -.45, 0), [(0, 0), (.03, .02), (.035, .05), (.02, .1), (0, .1)], "lampada", 12); l.objeto(suave=80)
 def moldura(nome, w, h, img, b=.045, mat="madeira_escura"):
     m = Malha("Moldura"); W, H = w / 2, h / 2
     for a, c in (((-W - b, -H - b), (W + b, -H)), ((-W - b, H), (W + b, H + b)), ((-W - b, -H), (-W, H)), ((W, -H), (W + b, H))): m.caixa((*a, 0), (*c, .03), mat)
@@ -330,7 +330,7 @@ def cama():
     for z in (-.4, 0, .4): m.caixa((.05, .5, z - .16), (.065, .95, z + .16), "madeira_escura")
     m.objeto(bisel=.008); t = Malha("Tecidos"); t.almofada((1.02, .4, 0), (1.94, .26, w - .02), "lencol", .15); t.almofada((1.25, .455, 0), (1.52, .22, w + .05), "manta", .13, 16)
     for z in (-.35, .35): t.em(.32, .6, z, rz=14, ry=z * 14); t.almofada((0, 0, 0), (.42, .16, .62), "lencol", .5); t.fim()
-    t.objeto(suave=90); colisor("Col", (0, 0, -w / 2), (2.03, .56, w / 2))
+    t.objeto(suave=90, subdiv=1); colisor("Col", (0, 0, -w / 2), (2.03, .56, w / 2))
 @modelo
 def guarda_roupa():
     m = Malha("Armario"); m.caixa((-.8, .08, -.27), (.8, 2.1, .3), "madeira_escura"); m.caixa((-.83, 2.1, -.31), (.83, 2.15, .3), "madeira_escura"); m.caixa((-.78, 0, -.25), (.78, .08, .28), "madeira_escura")
@@ -338,10 +338,10 @@ def guarda_roupa():
     m.objeto(bisel=.005); colisor("Col", (-.83, 0, -.31), (.83, 2.15, .3))
 @modelo
 def vaso_sanitario():
-    m = Malha("Louca"); m.torno((0, 0, 0), [(0, 0), (.12, 0), (.11, .12), (.13, .25), (.19, .38), (.2, .41), (.16, .41), (.12, .3), (0, .25)], "louca", 28); m.caixa((-.2, .4, .14), (.2, .78, .34), "louca"); m.caixa((-.21, .78, .13), (.21, .81, .35), "louca"); m.torno((0, .41, 0), [(.2, 0), (.205, .02), (0, .03)], "branco", 28); m.objeto(bisel=.0, suave=50); colisor("Col", (-.2, 0, -.2), (.2, .8, .35))
+    m = Malha("Louca"); m.torno((0, 0, 0), [(0, 0), (.12, 0), (.11, .12), (.13, .25), (.19, .38), (.2, .41), (.16, .41), (.12, .3), (0, .25)], "louca", 28); m.caixa((-.2, .4, .14), (.2, .78, .34), "louca"); m.caixa((-.21, .78, .13), (.21, .81, .35), "louca"); m.torno((0, .41, 0), [(.2, 0), (.205, .02), (0, .03)], "branco", 28); m.objeto(suave=50, subdiv=1); colisor("Col", (-.2, 0, -.2), (.2, .8, .35))
 @modelo
 def pia_banheiro():
-    m = Malha("Louca"); m.torno((0, 0, 0), [(0, 0), (.1, 0), (.07, .1), (.065, .6), (.12, .7), (.24, .82), (.25, .85), (.22, .85), (.14, .75), (0, .72)], "louca", 28); m.tubo([(0, .82, .22), (0, .97, .21), (0, .97, .08)], .011, "cromado", 10); m.objeto(suave=50)
+    m = Malha("Louca"); m.torno((0, 0, 0), [(0, 0), (.1, 0), (.07, .1), (.065, .6), (.12, .7), (.24, .82), (.25, .85), (.22, .85), (.14, .75), (0, .72)], "louca", 28); m.tubo([(0, .82, .22), (0, .97, .21), (0, .97, .08)], .011, "cromado", 10); m.objeto(suave=50, subdiv=1)
     e = Malha("Espelho"); e.caixa((-.24, 1.2, .3), (.24, 1.85, .32), "madeira_escura"); e.caixa((-.21, 1.23, .295), (.21, 1.82, .3), "cromado"); e.objeto(bisel=.003); colisor("Col", (-.24, 0, -.22), (.24, .85, .3))
 @modelo
 def chuveiro():
@@ -374,7 +374,7 @@ def tanque():
     m.caixa((-.3, .5, -.26), (.3, .55, .26), "concreto"); m.tubo([(0, 1.05, .3), (0, 1.05, .15), (0, 1., .12)], .012, "latao", 10); m.objeto(bisel=.01); colisor("Col", (-.32, 0, -.28), (.32, .86, .28))
 @modelo
 def balde():
-    m = Malha("Balde"); m.torno((0, 0, 0), [(0, 0), (.1, 0), (.135, .26), (.142, .26), (.142, .27), (.13, .27), (.097, .012), (0, .012)], "metal", 28); m.objeto(suave=50); a = Malha("Alca"); a.tubo([(math.cos(t) * .14, .25 - math.sin(t) * .02 , math.sin(t) * .14 + .0) for t in [math.pi * k / 12 for k in range(13)]], .004, "ferro", 6); a.objeto()
+    m = Malha("Balde"); m.torno((0, 0, 0), [(0, 0), (.1, 0), (.135, .26), (.142, .26), (.142, .27), (.13, .27), (.097, .012), (0, .012)], "metal", 28); m.objeto(suave=50, subdiv=1); a = Malha("Alca"); a.tubo([(math.cos(t) * .14, .25 - math.sin(t) * .02 , math.sin(t) * .14 + .0) for t in [math.pi * k / 12 for k in range(13)]], .004, "ferro", 6); a.objeto()
 @modelo
 def prateleira():
     m = Malha("Prateleira")
@@ -383,7 +383,7 @@ def prateleira():
     m.caixa((-.02, .025, -.1), (.36, .2, .1), "madeira_clara"); m.objeto(bisel=.003)
 @modelo
 def caneca():
-    m = Malha("Caneca"); m.torno((0, 0, 0), [(0, 0), (.036, 0), (.04, .01), (.04, .09), (.036, .09), (.035, .012), (0, .012)], "louca", 22); m.tubo([(.038, .075, 0), (.062, .07, 0), (.066, .045, 0), (.056, .022, 0), (.038, .02, 0)], .005, "louca", 8); m.torno((0, .062, 0), [(.0355, 0), (0, 0)], "terra", 16); m.objeto(suave=50)
+    m = Malha("Caneca"); m.torno((0, 0, 0), [(0, 0), (.036, 0), (.04, .01), (.04, .09), (.036, .09), (.035, .012), (0, .012)], "louca", 22); m.tubo([(.038, .075, 0), (.062, .07, 0), (.066, .045, 0), (.056, .022, 0), (.038, .02, 0)], .005, "louca", 8); m.torno((0, .062, 0), [(.0355, 0), (0, 0)], "terra", 16); m.objeto(suave=50, subdiv=1)
 @modelo
 def radio():
     m = Malha("Radio"); m.caixa((-.15, 0, -.05), (.15, .17, .05), "madeira_escura"); m.caixa((-.135, .015, -.054), (.03, .155, -.05), "cortina"); m.caixa((.045, .09, -.054), (.135, .15, -.05), "creme")

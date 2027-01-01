@@ -56,7 +56,7 @@
 	],
 	"meshes":[
 		{
-			"name":"Balde",
+			"name":"Mesh",
 			"primitives":[
 				{
 					"attributes":{
@@ -121,41 +121,41 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":406,
+			"count":1265,
 			"max":[
-				0.1420000046491623,
-				0.27000001072883606,
-				0.1420000046491623
+				0.14081327617168427,
+				0.27000004053115845,
+				0.14081327617168427
 			],
 			"min":[
-				-0.1420000046491623,
+				-0.14081327617168427,
 				0,
-				-0.1420000046491623
+				-0.14081327617168427
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":406,
+			"count":1265,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":406,
+			"count":1265,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5126,
-			"count":406,
+			"count":1265,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":4,
 			"componentType":5123,
-			"count":1176,
+			"count":4392,
 			"type":"SCALAR"
 		},
 		{
@@ -202,62 +202,62 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":4872,
+			"byteLength":15180,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":4872,
-			"byteOffset":4872,
+			"byteLength":15180,
+			"byteOffset":15180,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3248,
-			"byteOffset":9744,
+			"byteLength":10120,
+			"byteOffset":30360,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":6496,
-			"byteOffset":12992,
+			"byteLength":20240,
+			"byteOffset":40480,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2352,
-			"byteOffset":19488,
+			"byteLength":8784,
+			"byteOffset":60720,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":3456,
-			"byteOffset":21840,
+			"byteOffset":69504,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":3456,
-			"byteOffset":25296,
+			"byteOffset":72960,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2304,
-			"byteOffset":28752,
+			"byteOffset":76416,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":4608,
-			"byteOffset":31056,
+			"byteOffset":78720,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":864,
-			"byteOffset":35664,
+			"byteOffset":83328,
 			"target":34963
 		}
 	],
@@ -269,7 +269,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":36528,
+			"byteLength":84192,
 			"uri":"balde.bin"
 		}
 	]

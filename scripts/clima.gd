@@ -59,6 +59,10 @@ func _process(dt: float) -> void:
 		_acum = 0.0; _ceu.set_shader_parameter("tempo", _t); _ceu.set_shader_parameter("tempestade", tempestade); _ceu.set_shader_parameter("relampago", _raio)
 	RenderingServer.global_shader_parameter_set("chuva", chuva); RenderingServer.global_shader_parameter_set("vento", 0.35 + tempestade * 1.5)
 	sol.light_energy = lerpf(2.6, 0.0, smoothstep(0.0, 0.8, tempestade)); sol.visible = sol.light_energy > 0.02
+	sol.light_angular_distance = lerpf(0.6, 4.0, smoothstep(0.1, 0.7, tempestade))   # nuvens espalham o sol: sombra mais suave
+	# janelas como luz de area: ceu do entardecer -> tempestade -> relampago
+	var ceu := Color(1.0, 0.6, 0.36).lerp(Color(0.5, 0.62, 0.85), smoothstep(0.0, 0.6, tempestade)).lerp(Color(0.72, 0.82, 1.0), clampf(_raio, 0.0, 1.0))
+	for l: LuzArea in get_tree().get_nodes_in_group("luz_janela"): l.cor = ceu; l.energia = l.get_meta("forca") * (lerpf(1.0, 0.3, tempestade) + _raio * 1.8)
 	clarao.light_energy = _raio * 1.5; clarao.visible = _raio > 0.01
 	ambiente.ambient_light_energy = lerpf(0.85, 0.5, tempestade) + _raio * 0.4
 	ambiente.fog_density = lerpf(0.0011, 0.0052, tempestade * 0.6 + chuva * 0.4) * nevoa; ambiente.fog_light_color = Color(0.34, 0.17, 0.11).lerp(Color(0.1, 0.115, 0.14), smoothstep(0.0, 0.7, tempestade)).lerp(Color(0.5, 0.57, 0.75), _raio * 0.15)

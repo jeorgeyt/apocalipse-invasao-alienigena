@@ -69,7 +69,7 @@
 	],
 	"meshes":[
 		{
-			"name":"Vaso",
+			"name":"Mesh",
 			"primitives":[
 				{
 					"attributes":{
@@ -144,81 +144,81 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":294,
+			"count":925,
 			"max":[
-				0.20999999344348907,
-				0.3400000035762787,
-				0.20999999344348907
+				0.2065739929676056,
+				0.3400000333786011,
+				0.2065739929676056
 			],
 			"min":[
-				-0.20999999344348907,
+				-0.2065739929676056,
 				0,
-				-0.20999999344348907
+				-0.2065739929676056
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":294,
+			"count":925,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":294,
+			"count":925,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5126,
-			"count":294,
+			"count":925,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":4,
 			"componentType":5123,
-			"count":840,
+			"count":3120,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":34,
+			"count":130,
 			"max":[
-				0.17499999701976776,
-				0.3100000023841858,
-				0.17499999701976776
+				0.17055967450141907,
+				0.3066665828227997,
+				0.17055964469909668
 			],
 			"min":[
-				-0.17499999701976776,
-				0.29499998688697815,
-				-0.17499999701976776
+				-0.17055967450141907,
+				0.2950000464916229,
+				-0.17055967450141907
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":34,
+			"count":130,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":7,
 			"componentType":5126,
-			"count":34,
+			"count":130,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":34,
+			"count":130,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":9,
 			"componentType":5123,
-			"count":96,
+			"count":288,
 			"type":"SCALAR"
 		},
 		{
@@ -265,92 +265,92 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":3528,
+			"byteLength":11100,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":3528,
-			"byteOffset":3528,
+			"byteLength":11100,
+			"byteOffset":11100,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2352,
-			"byteOffset":7056,
+			"byteLength":7400,
+			"byteOffset":22200,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":4704,
-			"byteOffset":9408,
+			"byteLength":14800,
+			"byteOffset":29600,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1680,
-			"byteOffset":14112,
+			"byteLength":6240,
+			"byteOffset":44400,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":408,
-			"byteOffset":15792,
+			"byteLength":1560,
+			"byteOffset":50640,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":408,
-			"byteOffset":16200,
+			"byteLength":1560,
+			"byteOffset":52200,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":272,
-			"byteOffset":16608,
+			"byteLength":1040,
+			"byteOffset":53760,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":544,
-			"byteOffset":16880,
+			"byteLength":2080,
+			"byteOffset":54800,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":192,
-			"byteOffset":17424,
+			"byteLength":576,
+			"byteOffset":56880,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":6528,
-			"byteOffset":17616,
+			"byteOffset":57456,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":6528,
-			"byteOffset":24144,
+			"byteOffset":63984,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":4352,
-			"byteOffset":30672,
+			"byteOffset":70512,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":8704,
-			"byteOffset":35024,
+			"byteOffset":74864,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1632,
-			"byteOffset":43728,
+			"byteOffset":83568,
 			"target":34963
 		}
 	],
@@ -362,7 +362,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":45360,
+			"byteLength":85200,
 			"uri":"planta_vaso.bin"
 		}
 	]

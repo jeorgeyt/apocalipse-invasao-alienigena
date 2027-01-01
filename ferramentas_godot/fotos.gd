@@ -25,6 +25,9 @@ func _ready() -> void:
 		if "+ao" in ex: c.ambiente.ssao_enabled = true
 		if "+il" in ex: c.ambiente.ssil_enabled = true
 		if "+ssr" in ex: c.ambiente.ssr_enabled = true
+		for l in cena.find_children("*", "LuzArea", true, false): l.visible = not "-area" in ex
+		if "+filtro" in ex: RenderingServer.positional_soft_shadow_filter_set_quality(4); RenderingServer.directional_soft_shadow_filter_set_quality(4)
+		if "-sol" in ex: c.sol.shadow_enabled = false
 		if "near" in ex: j.camera.near = 0.06
 		if "far" in ex: j.camera.far = 400.0
 		if "expo" in ex: j.camera.attributes = null
@@ -42,6 +45,7 @@ func _ready() -> void:
 		if "ovni" in ex: cena.ovni.visible = true; cena.ovni.global_position = Vector3(-63, 24, -225); cena.ovni.feixe = 1.0; c.nevoa = 0.45
 		if "monstro" in ex: cena.monstro.visible = true; cena.monstro.global_position = Vector3(-2.4, -0.45, -5.6); cena.get_node("LuzMonstro").visible = true
 		if "perto" in ex: cena.monstro.global_position = Vector3(-2.4, 0.0, -1.75); cena.monstro.abertura = 1.0; cena.monstro.ameaca = 1.0
+		if "multidao" in ex: cena.multidao.comecar(); await get_tree().create_timer(8.0).timeout
 		if "raio" in ex: c.set_process(true); c.create_tween().tween_property(c, "_raio", 1.2, 0.2).set_delay(1.0)
 		if "serie" in ex:
 			await get_tree().create_timer(1.0).timeout; cena.gato._usar(j)
